@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>n8n Workflow Creator - Pulpos Scraper</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h2>n8n Workflow Creator</h2>
+      <p>Create the Pulpos scraper workflow on your n8n instance.</p>
+
+      <form id="workflow-form">
+        <fieldset>
+          <legend>n8n API</legend>
+          <label>
+            n8n API Base
+            <input id="n8nApiBase" name="n8nApiBase" type="url" placeholder="https://your-n8n-domain/api/v1" value="https://getdarwinai.app.n8n.cloud/api/v1" />
+          </label>
+          <label>
+            n8n API Key
+            <input id="n8nApiKey" name="n8nApiKey" type="password" placeholder="Paste your X-N8N-API-KEY or leave blank to use server env" />
+          </label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Workflow Settings</legend>
+          <label>
+            Workflow Name
+            <input id="name" name="name" type="text" value='Pulpos - Scrapper "ayuda" (API)' />
+          </label>
+          <label>
+            Base URL to scrape
+            <input id="baseUrl" name="baseUrl" type="url" value="https://ayuda.pulpos.com/" />
+          </label>
+          <label>
+            Firecrawl API Base
+            <input id="firecrawlApiBase" name="firecrawlApiBase" type="url" value="https://api.firecrawl.dev/v2" />
+          </label>
+          <div class="row">
+            <label>
+              Batch Size
+              <input id="batchSize" name="batchSize" type="number" value="50" min="1" />
+            </label>
+            <label>
+              Wait ms between calls
+              <input id="waitMsBetweenCalls" name="waitMsBetweenCalls" type="number" value="300" min="0" />
+            </label>
+          </div>
+          <label>
+            Formats
+            <input id="formats" name="formats" type="text" value="markdown, html" />
+          </label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Secrets and Google Sheets</legend>
+          <div class="row">
+            <label>
+              Firecrawl API Key
+              <input id="firecrawlApiKey" name="firecrawlApiKey" type="password" placeholder="Or use server env FIRECRAWL_API_KEY" />
+            </label>
+            <label class="checkbox">
+              <input id="useEnvFirecrawlKey" type="checkbox" /> Use server env FIRECRAWL_API_KEY
+            </label>
+          </div>
+          <div class="row">
+            <label>
+              Google Sheets Document ID
+              <input id="sheetsDocId" name="sheetsDocId" type="text" placeholder="Or use server env SHEETS_DOC_ID" />
+            </label>
+            <label class="checkbox">
+              <input id="useEnvSheetsDocId" type="checkbox" /> Use server env SHEETS_DOC_ID
+            </label>
+          </div>
+          <div class="row">
+            <label>
+              Sheet Name
+              <input id="sheetName" name="sheetName" type="text" placeholder="Or use server env SHEET_NAME" />
+            </label>
+            <label class="checkbox">
+              <input id="useEnvSheetName" type="checkbox" /> Use server env SHEET_NAME
+            </label>
+          </div>
+          <div class="row">
+            <label>
+              Google Sheets Credential Name in n8n
+              <input id="googleSheetsCredentialName" name="googleSheetsCredentialName" type="text" placeholder="Or use server env GOOGLE_SHEETS_CREDENTIAL_NAME" />
+            </label>
+            <label class="checkbox">
+              <input id="useEnvGoogleSheetsCredentialName" type="checkbox" /> Use server env GOOGLE_SHEETS_CREDENTIAL_NAME
+            </label>
+          </div>
+        </fieldset>
+
+        <button type="submit">Create Workflow</button>
+      </form>
+
+      <div id="status" class="status"></div>
+      <pre id="result" class="result"></pre>
+    </div>
+
+    <script defer src="/app.js"></script>
+  </body>
+  </html>
+
+
